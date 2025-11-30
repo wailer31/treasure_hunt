@@ -22,19 +22,25 @@ ____/______/______/______/______/_____"=.o|o_.--""___/______/______/______/____
 ''')
 print("Welcome to Treasure Island.")
 print("Your mission is to find the treasure.")
-print('Youre at a cross road. Where do you want to go?')
-cross_road = input('Type left or right: ')
-if cross_road == 'left' or cross_road == 'Left':
+print('You are at a cross road. Where do you want to go?')
+cross_road = input('Type left or right: ').lower()
+if cross_road == 'left':
     print('You have come to a lake. There is an island in the middle of the lake.')
-    lake = input('Type wait to wait for a boat. Type swim to swim across: ')
-    if lake == 'wait' or lake == 'Wait':
+    lake = input('Type wait to wait for a boat. Type swim to swim across: ').lower()
+    if lake == 'wait':
         print('You arrive at the island unharmed. There is a house with three doors.')
-        door = input('One red, one yellow, and one blue. Which colour do you choose? ')
-        if door == 'yellow' or door == 'Yellow':
+        door = input('One red, one yellow, and one blue. Which colour do you choose? ').lower()
+        if door == 'yellow':
             print('You found the treasure! You Win!')
-        else:
+        elif door == red or door == blue:
             print('The door explodes. Game Over.')
-    else:
+        else:
+            print('Incorrect input. Try again.')
+    elif lake == 'swim':
         print('A giant clam grabs your foot. Game Over.')
-else:
+    else:
+        print('Incorrect input. Try again.')
+elif cross_road == 'right':
     print('You fall into a ditch. Game Over.')
+else:
+    print('Incorrect input. Try again.')
